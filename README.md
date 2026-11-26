@@ -1,5 +1,7 @@
 # Cumulocity IoT im Praxistest: Evaluation für einen Industrie-4.0-Anwendungsfall
 
+**Webseite mit Prototyp zum Ausprobieren:** https://tbayrem.github.io/iot-plattformevaluation-cumulocity/
+
 Zusammenfassung meiner Bachelorarbeit (Wirtschaftsinformatik, Hochschule Ludwigshafen, Bearbeitungszeit 06.2023 bis 09.2023, Betreuer: Prof. Dr. Frank Thomé).
 
 ## Fragestellung

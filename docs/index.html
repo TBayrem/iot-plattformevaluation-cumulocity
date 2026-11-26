@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cumulocity IoT im Praxistest</title>
+<meta name="description" content="Bachelorarbeit: Eignet sich die IoT-Plattform von Software AG für Zustandsüberwachung mit Sensordaten, Visualisierung und Alarmen?">
+<style>
+:root{--bg:#fafaf7;--fg:#1d2327;--mut:#5b6670;--card:#fff;--line:#dde1e5;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1b7f4b;--warn:#b25e00;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e8ebee;--mut:#9aa6b1;--card:#1c2228;--line:#2d363e;--acc:#6aa3ff;--acc2:#1d2a3d;--ok:#4cc38a;--warn:#f0a34a;--bad:#ff8a80}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header.top nav{max-width:980px;margin:auto;padding:10px 16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header.top nav b{margin-right:auto}
+header.top a{text-decoration:none;font-size:14px}
+.wrap{max-width:980px;margin:auto;padding:0 16px}
+.hero{padding:48px 0 28px}
+.hero h1{font-size:clamp(26px,4.5vw,40px);line-height:1.2;margin:0 0 10px}
+.hero p.sub{font-size:18px;color:var(--mut);margin:0 0 16px;max-width:720px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.badge{background:var(--acc2);color:var(--acc);border-radius:99px;padding:3px 12px;font-size:13px}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+section{padding:26px 0;border-top:1px solid var(--line)}
+h2{font-size:24px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:16px}
+.note{border-left:4px solid var(--warn);background:var(--card);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.proto{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.proto label{font-size:14px;color:var(--mut)}
+.proto input[type=number],.proto input[type=text],.proto select,.proto textarea{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;font-size:14px}
+.proto table{border-collapse:collapse;width:100%;font-size:14px}
+.proto th,.proto td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.proto button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.proto button.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.proto button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.bar{height:14px;background:var(--acc);border-radius:4px;transition:width .2s}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+pre.mono{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;margin:6px 0}
+ul.clean{padding-left:20px}
+footer{padding:28px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+canvas{max-width:100%}
+.good{color:var(--ok)}.warnc{color:var(--warn)}.badc{color:var(--bad)}
+</style></head><body>
+<header class="top"><nav><b>Cumulocity-Evaluation</b><a href="#ueberblick">Überblick</a><a href="#prototyp">Prototyp</a><a href="#grenzen">Grenzen</a><a href="#unterlagen">Unterlagen</a></nav></header>
+<main class="wrap">
+<div class="hero"><h1>Cumulocity IoT im Praxistest</h1><p class="sub">Bachelorarbeit: Eignet sich die IoT-Plattform von Software AG für Zustandsüberwachung mit Sensordaten, Visualisierung und Alarmen?</p>
+<div class="badges"><span class="badge">Bachelorarbeit</span><span class="badge">IoT</span><span class="badge">Hochschule Ludwigshafen 2023</span></div>
+<a class="btn" href="#prototyp">Prototyp ausprobieren</a> <a class="btn sec" href="#unterlagen">Artikel und Folien</a></div>
+<section id="ueberblick"><h2>Worum geht es?</h2><p>Die Arbeit bewertet Cumulocity IoT anhand von zehn Kriterien und beschreibt einen Anwendungsfall mit Fach- und DV-Konzept (UML). Die geplante Architektur: Sensor am Raspberry Pi, thin-edge.io und Mosquitto als Edge-Schicht, Cumulocity als Cloud-Plattform mit Cockpit und Alarmen.</p>
+<div class="grid" style="margin-top:14px"><div class="card"><h3>Grundlagen</h3><span>IoT, MQTT, CoAP, DDS, digitaler Zwilling, Plattformarchitektur</span></div><div class="card"><h3>Kriterien</h3><span>Zehn Bewertungskriterien für IoT-Plattformen</span></div><div class="card"><h3>Bewertung</h3><span>Durchschnitt 8,7 von 10 (ungewichtet), gestützt auf Dokumentation und Nutzerbewertungen</span></div><div class="card"><h3>Architektur</h3><span>Raspberry Pi, thin-edge.io, Mosquitto, Cumulocity Cockpit</span></div></div></section>
+<section id="prototyp"><h2>Prototyp: Sensorstrom und Alarmregel simulieren</h2><p>Der Simulator erzeugt Temperaturmesswerte und zeigt die zugehörige Nachricht in einer Struktur, die dem Messwertmodell von Cumulocity (c8y_TemperatureMeasurement) nachempfunden ist. Überschreitet ein Wert die Schwelle, löst eine einfache Alarmregel aus. Es wird nichts an eine Plattform gesendet.</p>
+<div class="proto"><div class="row"><label>Schwelle (°C) <input id="th" type="range" min="25" max="45" value="35"></label><b id="thv">35</b><button id="go">Start/Pause</button><button id="spike" class="sec">Störung auslösen</button></div><canvas id="c" width="880" height="220" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px"></canvas><div id="al" class="mono"></div><pre class="mono" id="js"></pre></div></section>
+<section id="grenzen"><h2>Grenzen und Einordnung</h2><div class='note'>Der reale Prototyp der Arbeit konnte die Verbindung zur Cloud nicht herstellen (Fehler beim Mosquitto-Dienst). Die Bewertung stützt sich auf Dokumentation und Nutzerbewertungen. Die Kostenbewertung beruht auf dem kostenlosen Hochschulzugang. Es wurde keine Alternativplattform verglichen. Der Simulator hier ist eine Veranschaulichung und keine Cumulocity-Anbindung.</div></section>
+<section id="unterlagen"><h2>Unterlagen</h2>
+<ul class="clean"><li><a href="Artikel_Cumulocity_Evaluation.pdf">Fachartikel (PDF)</a> mit Quellenangaben · <a href="Artikel_Cumulocity_Evaluation.md">Markdown</a></li>
+<li><a href="Cumulocity_Evaluation.pdf">Präsentation (PDF)</a></li>
+<li><a href="https://github.com/TBayrem/iot-plattformevaluation-cumulocity">Repository auf GitHub</a></li></ul></section>
+</main>
+<footer><div class="wrap">Bayrem Trabelsi · M.Sc. Wirtschaftsinformatik, Hochschule Worms · <a href="https://github.com/TBayrem">github.com/TBayrem</a><br>Die Messwerte sind zufällig erzeugt.</div></footer>
+<script>
+
+const cv=document.getElementById('c'),x=cv.getContext('2d');let run=true,data=[],t=0,spike=0,alarms=0;
+const th=document.getElementById('th');th.oninput=()=>document.getElementById('thv').textContent=th.value;
+document.getElementById('go').onclick=()=>run=!run;document.getElementById('spike').onclick=()=>spike=12;
+function step(){if(!run)return;t++;let v=28+3*Math.sin(t/9)+(Math.random()-.5)*1.2;if(spike>0){v+=9;spike--}
+data.push(v);if(data.length>120)data.shift();const over=v>+th.value;if(over)alarms++;
+document.getElementById('al').innerHTML=over?'<span class="badc">ALARM: Temperatur '+v.toFixed(1)+' °C über Schwelle '+th.value+' °C (Alarme gesamt: '+alarms+')</span>':'<span class="good">Normalbetrieb (Alarme gesamt: '+alarms+')</span>';
+document.getElementById('js').textContent=JSON.stringify({time:new Date().toISOString(),type:'c8y_TemperatureMeasurement',c8y_Temperature:{T:{value:+v.toFixed(2),unit:'C'}}},null,2);draw()}
+function draw(){const w=cv.width,h=cv.height;x.clearRect(0,0,w,h);const y=v=>h-(v-20)/30*h;
+x.strokeStyle='#b3261e';x.setLineDash([6,4]);x.beginPath();x.moveTo(0,y(+th.value));x.lineTo(w,y(+th.value));x.stroke();x.setLineDash([]);
+x.strokeStyle='#1f5fbf';x.lineWidth=2;x.beginPath();data.forEach((v,i)=>{const px=i/119*w;i?x.lineTo(px,y(v)):x.moveTo(px,y(v))});x.stroke()}
+setInterval(step,250);
+
+</script></body></html>
